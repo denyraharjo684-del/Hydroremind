@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HydroRemind — Botol Minum Pintar Pengingat Hidrasi Dual-Mode</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        hydro: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 1.5s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 1, filter: 'drop-shadow(0 0 8px #06b6d4)' },
+                            '50%': { opacity: 0.35, filter: 'drop-shadow(0 0 2px #06b6d4)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-cyan-200 selection:text-slate-900 overflow-x-hidden">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-md border-b border-slate-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-400 flex items-center justify-center text-white shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900">Hydro<span class="text-sky-600">Remind</span></span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                    <a href="#fitur" class="hover:text-sky-600 transition-colors">Fitur Utama</a>
+                    <a href="#simulasi" class="hover:text-sky-600 transition-colors flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-cyan-500 animate-ping"></span>
+                        Simulasi Interaktif
+                    </a>
+                    <a href="#cara-kerja" class="hover:text-sky-600 transition-colors">Cara Kerja</a>
+                    <a href="#spesifikasi" class="hover:text-sky-600 transition-colors">Spesifikasi & FAQ</a>
+                </nav>
+
+                <!-- CTA & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <a href="#preorder" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-sky-600 hover:bg-sky-700 rounded-xl shadow-sm shadow-sky-600/20 transition-all active:scale-95">
+                        Pesan Sekarang
+                    </a>
+                    <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#fitur" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-sky-50 hover:text-sky-600">Fitur Utama</a>
+            <a href="#simulasi" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-sky-50 hover:text-sky-600">Simulasi Interaktif</a>
+            <a href="#cara-kerja" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-sky-50 hover:text-sky-600">Cara Kerja</a>
+            <a href="#spesifikasi" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-sky-50 hover:text-sky-600">Spesifikasi & FAQ</a>
+            <div class="pt-2">
+                <a href="#preorder" class="mobile-nav-link block w-full text-center px-5 py-3 text-base font-semibold text-white bg-sky-600 hover:bg-sky-700 rounded-xl">
+                    Pre-Order Sekarang
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-sky-50 via-white to-slate-50 pt-10 pb-20 lg:pt-20 lg:pb-28">
+        <!-- Decorative Background Blobs -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-cyan-200/30 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Copywriting -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-100/80 border border-sky-200 text-sky-800 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                        Inovasi Hidrasi Cerdas & Higienis
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                        Jaga Fokus & Hidrasi Tanpa Takut <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-cyan-500">Modul Rusak.</span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        <strong>HydroRemind</strong> adalah botol minum pengingat hidrasi pintar yang dilengkapi <strong>modul elektronik lepas-pasang</strong> serta sistem <strong>dual-mode alarm</strong> (Visual LED & Audio Aktif) untuk mendampingi rapat tenang maupun olahraga intens.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#simulasi" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 text-base font-semibold text-white bg-gradient-to-r from-sky-600 to-cyan-500 hover:from-sky-700 hover:to-cyan-600 rounded-2xl shadow-lg shadow-sky-500/25 transition-all hover:-translate-y-0.5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            Coba Simulasi Produk
+                        </a>
+                        <a href="#fitur" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 text-base font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 rounded-2xl shadow-sm transition-all">
+                            Pelajari Fitur
+                        </a>
+                    </div>
+
+                    <!-- Mini Highlights -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/70 max-w-lg mx-auto lg:mx-0 text-left">
+                        <div>
+                            <p class="text-lg sm:text-xl font-bold text-slate-900">100% Aman</p>
+                            <p class="text-xs text-slate-500">Dicuci tanpa modul</p>
+                        </div>
+                        <div>
+                            <p class="text-lg sm:text-xl font-bold text-slate-900">Dual-Mode</p>
+                            <p class="text-xs text-slate-500">Visual & Audio Alarm</p>
+                        </div>
+                        <div>
+                            <p class="text-lg sm:text-xl font-bold text-slate-900">750 ml</p>
+                            <p class="text-xs text-slate-500">Tritan™ BPA-Free</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Custom SVG Illustration -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm bg-white/80 backdrop-blur-sm border border-sky-100 rounded-3xl p-8 shadow-xl shadow-sky-900/5 animate-float">
+                        <!-- Floating Badges -->
+                        <div class="absolute -left-3 top-12 bg-white px-3.5 py-2 rounded-2xl shadow-md border border-slate-100 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+                            <span class="text-xs font-semibold text-slate-700">Cincin LED Aktif</span>
+                        </div>
+                        <div class="absolute -right-3 bottom-14 bg-slate-900 text-white px-3.5 py-2 rounded-2xl shadow-md flex items-center gap-2">
+                            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                            </svg>
+                            <span class="text-xs font-semibold">Modul Detachable</span>
+                        </div>
+
+                        <!-- Hero Bottle Vector SVG -->
+                        <svg viewBox="0 0 260 380" class="w-full h-auto mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Soft Shadow -->
+                            <ellipse cx="130" cy="358" rx="68" ry="10" fill="#CBD5E1" fill-opacity="0.5"/>
+                            
+                            <!-- Cap / Tutup Botol -->
+                            <rect x="92" y="24" width="76" height="32" rx="10" fill="#1E293B"/>
+                            <rect x="86" y="50" width="88" height="14" rx="6" fill="#334155"/>
+                            <!-- Carry Loop -->
+                            <path d="M168 32H180C186.627 32 192 37.3726 192 44V52C192 58.6274 186.627 64 180 64H174" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+
+                            <!-- Main Bottle Body -->
+                            <rect x="74" y="66" width="112" height="224" rx="22" fill="#E0F2FE" stroke="#BAE6FD" stroke-width="3"/>
+                            <!-- Water Fill Level -->
+                            <path d="M77 140C102 132 126 148 152 140C165 136 175 137 183 140V268C183 278.493 174.493 287 164 287H96C85.5066 287 77 278.493 77 268V140Z" fill="url(#waterGrad)"/>
+                            <!-- Measurement Lines -->
+                            <line x1="90" y1="115" x2="104" y2="115" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" opacity="0.5"/>
+                            <line x1="90" y1="155" x2="110" y2="155" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+                            <line x1="90" y1="195" x2="104" y2="195" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+                            <line x1="90" y1="235" x2="110" y2="235" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+                            <!-- Glass Reflection -->
+                            <rect x="162" y="84" width="8" height="184" rx="4" fill="white" fill-opacity="0.55"/>
+
+                            <!-- Detachable Electronic Base Module -->
+                            <g>
+                                <!-- Magnetic Connector Pins -->
+                                <rect x="114" y="290" width="8" height="6" rx="2" fill="#94A3B8"/>
+                                <rect x="138" y="290" width="8" height="6" rx="2" fill="#94A3B8"/>
+                                <!-- Module Housing -->
+                                <rect x="74" y="295" width="112" height="48" rx="16" fill="#0F172A"/>
+                                <!-- LED Light Ring -->
+                                <rect x="76" y="302" width="108" height="6" rx="3" fill="#22D3EE" class="animate-pulse-glow"/>
+                                <!-- Mode Indicator Icon on Module -->
+                                <circle cx="130" cy="323" r="8" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+                                <circle cx="130" cy="323" r="3" fill="#38BDF8"/>
+                            </g>
+
+                            <defs>
+                                <linearGradient id="waterGrad" x1="130" y1="135" x2="130" y2="287" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#38BDF8" stop-opacity="0.7"/>
+                                    <stop offset="1" stop-color="#0284C7" stop-opacity="0.9"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KEUNGGULAN UTAMA (FITUR) ==================== -->
+    <section id="fitur" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Keunggulan HydroRemind</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Dirancang Cerdas untuk Kebiasaan Sehat Sehari-hari</h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Mengatasi kelemahan botol pintar konvensional yang sulit dicuci dan memiliki alarm yang mengganggu suasana.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Feature 1 -->
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-sky-300 hover:shadow-lg hover:shadow-sky-500/5 transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mb-5 group-hover:bg-sky-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Modul Elektronik Lepas-Pasang</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Sistem pengunci magnetik putar di dasar botol memungkinkan modul elektronik dilepas dalam 2 detik. Cuci botol dengan sabun secara menyeluruh tanpa risiko korsleting.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-cyan-300 hover:shadow-lg hover:shadow-cyan-500/5 transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-100 text-cyan-600 flex items-center justify-center mb-5 group-hover:bg-cyan-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Dual-Mode Alarm System</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Pilih <strong>Mode Visual</strong> (cincin cahaya LED cyan lembut) saat berada di ruang rapat/kelas, atau <strong>Mode Audio + Cahaya</strong> untuk pengingat aktif saat bekerja & berolahraga.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-sky-300 hover:shadow-lg hover:shadow-sky-500/5 transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mb-5 group-hover:bg-sky-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Smart Hydration Timer</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Interval pengingat otomatis setiap 45 atau 60 menit. Sensor gerak internal akan me-reset timer secara otomatis setiap kali botol diangkat untuk diminum.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-cyan-300 hover:shadow-lg hover:shadow-cyan-500/5 transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-100 text-cyan-600 flex items-center justify-center mb-5 group-hover:bg-cyan-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Material Food-Grade & Ergonomis</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Menggunakan material Eastman Tritan™ bebas BPA (BPA-Free), tahan suhu panas maupun dingin, ringan digenggam, serta anti-bocor dengan segel silikon rapat.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SIMULASI INTERAKTIF PRODUK ==================== -->
+    <section id="simulasi" class="py-20 bg-gradient-to-b from-slate-900 to-slate-800 text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold uppercase tracking-wider">
+                    Simulasi Langsung
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold">Uji Coba Modul HydroRemind</h2>
+                <p class="text-slate-300 text-sm sm:text-base">
+                    Rasakan kemudahan melepas modul untuk mencuci botol, mengganti mode alarm, dan menyalakan pengingat secara langsung.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-slate-800/80 border border-slate-700/80 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                
+                <!-- Visual Simulator Display (Left) -->
+                <div class="lg:col-span-6 flex flex-col items-center justify-center bg-slate-900/70 rounded-2xl p-6 sm:p-8 border border-slate-700/60 relative min-h-[410px]">
+                    <!-- Status Pill -->
+                    <div id="sim-status-badge" class="mb-4 px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-2 transition-all">
+                        <span id="sim-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span id="sim-status-text">Modul Terpasang • Siap Mengingatkan</span>
+                    </div>
+
+                    <!-- Interactive SVG Bottle & Detachable Module -->
+                    <svg viewBox="0 0 260 390" class="w-60 sm:w-64 h-auto overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Bottle Cap -->
+                        <rect x="92" y="14" width="76" height="30" rx="9" fill="#334155"/>
+                        <rect x="86" y="38" width="88" height="12" rx="5" fill="#475569"/>
+                        
+                        <!-- Bottle Body -->
+                        <rect x="74" y="52" width="112" height="215" rx="20" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="2.5"/>
+                        <!-- Water inside -->
+                        <path d="M77 125C105 117 130 132 156 125C168 122 176 123 183 125V247C183 256.389 175.389 264 166 264H94C84.6112 264 77 256.389 77 247V125Z" fill="#0284C7" fill-opacity="0.65"/>
+                        <!-- Water bubbles -->
+                        <circle cx="105" cy="180" r="3" fill="#7DD3FC" fill-opacity="0.6"/>
+                        <circle cx="145" cy="210" r="4" fill="#7DD3FC" fill-opacity="0.5"/>
+                        <circle cx="122" cy="155" r="2.5" fill="#7DD3FC" fill-opacity="0.7"/>
+
+                        <!-- Connector Pins (Visible when detached) -->
+                        <g id="sim-pins" class="opacity-30 transition-opacity duration-500">
+                            <rect x="112" y="267" width="8" height="7" rx="2" fill="#94A3B8"/>
+                            <rect x="140" y="267" width="8" height="7" rx="2" fill="#94A3B8"/>
+                        </g>
+
+                        <!-- Detachable Electronic Module Group (Animates Y transform) -->
+                        <g id="sim-module-group" class="transition-transform duration-500 ease-out" style="transform: translateY(0px);">
+                            <!-- Outer Glow when Alarm Active -->
+                            <rect id="sim-led-glow" x="66" y="274" width="128" height="16" rx="8" fill="#22D3EE" opacity="0" class="transition-opacity duration-200"/>
+                            
+                            <!-- Module Body -->
+                            <rect x="74" y="271" width="112" height="52" rx="16" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+                            
+                            <!-- LED Strip Ring -->
+                            <rect id="sim-led-ring" x="77" y="278" width="106" height="7" rx="3.5" fill="#0EA5E9" opacity="0.45"/>
+                            
+                            <!-- Mode Text inside Module -->
+                            <text id="sim-module-label" x="130" y="307" text-anchor="middle" fill="#94A3B8" font-size="10" font-weight="700" font-family="Inter, sans-serif">
+                                MODE: VISUAL
+                            </text>
+                        </g>
+                    </svg>
+
+                    <!-- Visual Feedback Toast inside Simulator -->
+                    <div id="sim-feedback-banner" class="mt-2 h-8 flex items-center justify-center text-xs text-cyan-300 font-medium text-center">
+                        Klik tombol kontrol di samping untuk mencoba fitur.
+                    </div>
+                </div>
+
+                <!-- Interactive Control Panel (Right) -->
+                <div class="lg:col-span-6 space-y-6">
+                    <!-- Control 1: Attach / Detach Module -->
+                    <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-700/80 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold text-white text-base">1. Status Modul Elektronik</h3>
+                                <p class="text-xs text-slate-400">Lepaskan modul saat ingin mencuci botol dengan aman.</p>
+                            </div>
+                            <span id="sim-attach-state" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300">TERPASANG</span>
+                        </div>
+                        <button id="btn-toggle-module" type="button" class="w-full py-3 px-4 rounded-xl font-semibold text-sm bg-slate-700 hover:bg-slate-600 text-white border border-slate-600 transition-all flex items-center justify-center gap-2 active:scale-98">
+                            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                            </svg>
+                            <span id="btn-toggle-module-text">Lepas Modul (Mode Cuci Botol)</span>
+                        </button>
+                    </div>
+
+                    <!-- Control 2: Dual-Mode Selector -->
+                    <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-700/80 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold text-white text-base">2. Pilih Dual-Mode Alarm</h3>
+                                <p class="text-xs text-slate-400">Sesuaikan pengingat dengan lingkungan aktivitas Anda.</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button id="btn-mode-visual" type="button" class="py-3 px-3 rounded-xl font-semibold text-xs sm:text-sm bg-sky-600 text-white border-2 border-cyan-400 shadow-md shadow-sky-500/20 transition-all flex flex-col items-center gap-1">
+                                <span class="flex items-center gap-1.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                    </svg>
+                                    Mode Visual (Silent)
+                                </span>
+                                <span class="text-[11px] font-normal text-sky-100">Cahaya LED saja (Rapat/Kelas)</span>
+                            </button>
+
+                            <button id="btn-mode-audio" type="button" class="py-3 px-3 rounded-xl font-semibold text-xs sm:text-sm bg-slate-800 text-slate-300 border-2 border-slate-700 hover:border-slate-500 transition-all flex flex-col items-center gap-1">
+                                <span class="flex items-center gap-1.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                                    </svg>
+                                    Mode Audio + LED
+                                </span>
+                                <span class="text-[11px] font-normal text-slate-400">Cahaya + Beep lembut</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Control 3: Trigger Reminder Now -->
+                    <div class="pt-1">
+                        <button id="btn-test-alarm" type="button" class="w-full py-4 px-6 rounded-2xl font-bold text-base bg-gradient-to-r from-cyan-500 to-sky-500 hover:from-cyan-400 hover:to-sky-400 text-slate-950 shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-2.5 active:scale-98">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                            <span>Tes Pengingat Sekarang</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CARA KERJA (3 LANGKAH MUDAH) ==================== -->
+    <section id="cara-kerja" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Praktis Tanpa Ribet</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">3 Langkah Mudah Tetap Terhidrasi</h2>
+                <p class="text-slate-600">Tidak perlu koneksi aplikasi ponsel yang rumit—cukup pasang, pilih mode, dan minum.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="relative bg-white p-8 rounded-3xl border border-slate-200/80 shadow-sm">
+                    <div class="w-11 h-11 rounded-2xl bg-sky-600 text-white font-extrabold text-lg flex items-center justify-center mb-6 shadow-md shadow-sky-600/20">
+                        1
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Pasang Modul Pintar</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Setelah botol diisi air bersih, tempelkan modul elektronik HydroRemind ke bagian dasar botol hingga terkunci secara magnetis.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative bg-white p-8 rounded-3xl border border-slate-200/80 shadow-sm">
+                    <div class="w-11 h-11 rounded-2xl bg-cyan-500 text-white font-extrabold text-lg flex items-center justify-center mb-6 shadow-md shadow-cyan-500/20">
+                        2
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Pilih Mode Alarm</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Tekan tombol pada modul untuk memilih <strong>Mode Visual</strong> saat di ruangan hening atau <strong>Mode Audio</strong> saat beraktivitas dinamis.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative bg-white p-8 rounded-3xl border border-slate-200/80 shadow-sm">
+                    <div class="w-11 h-11 rounded-2xl bg-slate-900 text-white font-extrabold text-lg flex items-center justify-center mb-6 shadow-md shadow-slate-900/20">
+                        3
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Tetap Terhidrasi & Higienis</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Nikmati pengingat berkala setiap 45 menit. Saat hari berakhir, lepas modulnya dan cuci botol seperti botol minum biasa.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SPESIFIKASI TEKNIS & FAQ ==================== -->
+    <section id="spesifikasi" class="py-20 bg-white border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Technical Specifications (Left) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Detail Produk</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Spesifikasi Teknis</h2>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-3xl border border-slate-200/80 divide-y divide-slate-200/80 overflow-hidden">
+                        <div class="p-4 sm:px-6 flex justify-between items-center text-sm">
+                            <span class="text-slate-500 font-medium">Kapasitas Botol</span>
+                            <span class="font-bold text-slate-900">750 ml (25 oz)</span>
+                        </div>
+                        <div class="p-4 sm:px-6 flex justify-between items-center text-sm">
+                            <span class="text-slate-500 font-medium">Material Badan</span>
+                            <span class="font-bold text-slate-900">Eastman Tritan™ BPA-Free</span>
+                        </div>
+                        <div class="p-4 sm:px-6 flex justify-between items-center text-sm">
+                            <span class="text-slate-500 font-medium">Sistem Pengingat</span>
+                            <span class="font-bold text-slate-900">Dual-Mode (LED & Buzzer)</span>
+                        </div>
+                        <div class="p-4 sm:px-6 flex justify-between items-center text-sm">
+                            <span class="text-slate-500 font-medium">Interval Timer</span>
+                            <span class="font-bold text-slate-900">45 Menit / 60 Menit</span>
+                        </div>
+                        <div class="p-4 sm:px-6 flex justify-between items-center text-sm">
+                            <span class="text-slate-500 font-medium">Daya & Baterai</span>
+                            <span class="font-bold text-slate-900">USB-C Rechargeable (14 Hari)</span>
+                        </div>
+                        <div class="p-4 sm:px-6 flex justify-between items-center text-sm">
+                            <span class="text-slate-500 font-medium">Ketahanan Air Modul</span>
+                            <span class="font-bold text-slate-900">IPX5 Splash-Proof</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Accordion (Right) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Pertanyaan Umum</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Sering Ditanyakan (FAQ)</h2>
+                    </div>
+
+                    <div class="space-y-3" id="faq-container">
+                        <!-- FAQ 1 -->
+                        <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
+                            <button type="button" class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center font-semibold text-slate-900 hover:bg-slate-100/70 transition-colors focus:outline-none" aria-expanded="true">
+                                <span>Apakah modul elektronik aman jika terkena percikan air?</span>
+                                <svg class="faq-chevron w-5 h-5 text-sky-600 transform rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div class="faq-content px-6 pb-4 text-sm text-slate-600 leading-relaxed">
+                                Ya, modul memiliki sertifikasi IPX5 sehingga tahan terhadap percikan air atau embun botol dingin. Namun, karena modul bersifat lepas-pasang, Anda tetap disarankan melepasnya saat mencuci botol dengan air mengalir dan sabun agar awet bertahun-tahun.
+                            </div>
+                        </div>
+
+                        <!-- FAQ 2 -->
+                        <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
+                            <button type="button" class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center font-semibold text-slate-900 hover:bg-slate-100/70 transition-colors focus:outline-none" aria-expanded="false">
+                                <span>Apakah HydroRemind memerlukan aplikasi smartphone?</span>
+                                <svg class="faq-chevron w-5 h-5 text-slate-400 transform transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div class="faq-content hidden px-6 pb-4 text-sm text-slate-600 leading-relaxed">
+                                Tidak perlu! HydroRemind dirancang <em>standalone</em> (mandiri). Semua pengaturan mode alarm dan timer dapat dioperasikan langsung melalui satu tombol fisik pada modul tanpa menguras baterai HP Anda.
+                            </div>
+                        </div>
+
+                        <!-- FAQ 3 -->
+                        <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
+                            <button type="button" class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center font-semibold text-slate-900 hover:bg-slate-100/70 transition-colors focus:outline-none" aria-expanded="false">
+                                <span>Berapa lama daya tahan baterai dalam satu kali pengisian?</span>
+                                <svg class="faq-chevron w-5 h-5 text-slate-400 transform transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div class="faq-content hidden px-6 pb-4 text-sm text-slate-600 leading-relaxed">
+                                Satu kali pengisian penuh menggunakan kabel USB-C (sekitar 1,5 jam) mampu bertahan hingga 14 hari pada Mode Visual dan hingga 10 hari pada Mode Audio aktif.
+                            </div>
+                        </div>
+
+                        <!-- FAQ 4 -->
+                        <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50/50">
+                            <button type="button" class="faq-btn w-full px-6 py-4 text-left flex justify-between items-center font-semibold text-slate-900 hover:bg-slate-100/70 transition-colors focus:outline-none" aria-expanded="false">
+                                <span>Apakah botol aman untuk diisi air hangat?</span>
+                                <svg class="faq-chevron w-5 h-5 text-slate-400 transform transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div class="faq-content hidden px-6 pb-4 text-sm text-slate-600 leading-relaxed">
+                                Badan botol terbuat dari Tritan™ berkualitas tinggi yang aman untuk suhu minuman dari -10°C hingga 85°C tanpa melepaskan zat kimia berbahaya.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FORM PEMESANAN / PRE-ORDER ==================== -->
+    <section id="preorder" class="py-20 bg-gradient-to-b from-sky-50 to-white border-t border-slate-200/70">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl shadow-sky-900/5 border border-sky-100 overflow-hidden">
+                <div class="grid grid-cols-1 md:grid-cols-12">
+                    
+                    <!-- Left Summary Banner -->
+                    <div class="md:col-span-5 bg-gradient-to-br from-sky-600 to-cyan-600 p-8 text-white flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">
+                                Batch Pre-Order #1
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+                                Miliki HydroRemind Lebih Awal
+                            </h2>
+                            <p class="text-sky-100 text-sm leading-relaxed">
+                                Dapatkan harga spesial peluncuran lengkap dengan kabel charger USB-C dan garansi modul 1 tahun.
+                            </p>
+                        </div>
+
+                        <div class="pt-8 mt-8 border-t border-white/20 space-y-2">
+                            <p class="text-xs text-sky-100 uppercase font-semibold">Harga Spesial Pre-Order</p>
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-3xl font-extrabold">Rp 189.000</span>
+                                <span class="text-sm line-through text-sky-200">Rp 249.000</span>
+                            </div>
+                            <p class="text-xs text-sky-100">*Gratis ongkir seluruh Pulau Jawa</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Order Form -->
+                    <div class="md:col-span-7 p-8 sm:p-10">
+                        <form id="preorder-form" novalidate class="space-y-4">
+                            <div>
+                                <label for="customer-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Nama Lengkap *</label>
+                                <input type="text" id="customer-name" name="name" placeholder="Contoh: Budi Santoso" required
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-all">
+                                <p id="error-name" class="hidden text-xs text-rose-600 mt-1">Mohon masukkan nama lengkap Anda.</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="customer-whatsapp" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Nomor WhatsApp *</label>
+                                    <input type="tel" id="customer-whatsapp" name="whatsapp" placeholder="081234567890" required
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-all">
+                                    <p id="error-whatsapp" class="hidden text-xs text-rose-600 mt-1">Masukkan nomor WhatsApp valid (min. 9 digit).</p>
+                                </div>
+                                <div>
+                                    <label for="customer-qty" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Jumlah Unit</label>
+                                    <select id="customer-qty" name="qty"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-all">
+                                        <option value="1">1 Unit — Rp 189.000</option>
+                                        <option value="2">2 Unit — Rp 365.000 (Hemat)</option>
+                                        <option value="3">3 Unit — Rp 540.000 (Paket Keluarga)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="customer-variant" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Pilihan Warna Botol</label>
+                                <select id="customer-variant" name="variant"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-all">
+                                    <option value="Ocean Sky Blue">Ocean Sky Blue (Biru Laut)</option>
+                                    <option value="Frost White">Frost White (Putih Bening)</option>
+                                    <option value="Midnight Slate">Midnight Slate (Hitam Elegan)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="customer-address" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Kota / Alamat Pengiriman *</label>
+                                <textarea id="customer-address" name="address" rows="2" placeholder="Masukkan kota atau alamat lengkap pengiriman..." required
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition-all"></textarea>
+                                <p id="error-address" class="hidden text-xs text-rose-600 mt-1">Mohon isi alamat atau kota pengiriman Anda.</p>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-xl font-bold text-sm text-white bg-sky-600 hover:bg-sky-700 shadow-lg shadow-sky-600/20 transition-all active:scale-98">
+                                Konfirmasi Pesanan Pre-Order
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-sky-500 flex items-center justify-center text-white">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                    </svg>
+                </div>
+                <span class="font-bold text-lg text-white">Hydro<span class="text-sky-400">Remind</span></span>
+            </div>
+            <p class="text-xs sm:text-sm text-center sm:text-right">
+                &copy; 2026 HydroRemind Indonesia. Inovasi Botol Minum Pintar Lepas-Pasang.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== CONFIRMATION MODAL ==================== -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 text-center space-y-5 transform transition-all">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <div class="space-y-2">
+                <h3 class="text-2xl font-extrabold text-slate-900">Pre-Order Berhasil!</h3>
+                <p id="modal-summary-text" class="text-sm text-slate-600 leading-relaxed">
+                    Terima kasih! Pesanan Anda telah kami catat. Tim kami akan segera menghubungi WhatsApp Anda untuk konfirmasi pengiriman.
+                </p>
+            </div>
+            <button id="close-modal-btn" type="button" class="w-full py-3 px-5 rounded-xl font-bold text-sm text-white bg-sky-600 hover:bg-sky-700 transition-colors">
+                Tutup & Kembali ke Halaman
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT (100% SAFE & ERROR-FREE) ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            /* ----------------------------------------------------------------
+               1. MOBILE NAVIGATION TOGGLE
+            ---------------------------------------------------------------- */
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIconOpen = document.getElementById('menu-icon-open');
+            const menuIconClose = document.getElementById('menu-icon-close');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', function () {
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    if (isHidden) {
+                        mobileMenu.classList.remove('hidden');
+                        menuIconOpen.classList.add('hidden');
+                        menuIconClose.classList.remove('hidden');
+                    } else {
+                        mobileMenu.classList.add('hidden');
+                        menuIconOpen.classList.remove('hidden');
+                        menuIconClose.classList.add('hidden');
+                    }
+                });
+
+                mobileNavLinks.forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        mobileMenu.classList.add('hidden');
+                        menuIconOpen.classList.remove('hidden');
+                        menuIconClose.classList.add('hidden');
+                    });
+                });
+            }
+
+            /* ----------------------------------------------------------------
+               2. INTERACTIVE PRODUCT SIMULATOR & SAFE WEB AUDIO API
+            ---------------------------------------------------------------- */
+            let isModuleAttached = true;
+            let currentAlarmMode = 'visual'; // 'visual' | 'audio'
+            let isAlarmRunning = false;
+            let alarmIntervalId = null;
+            let alarmTimeoutId = null;
+            let audioCtx = null;
+
+            // DOM Elements for Simulator
+            const moduleGroup = document.getElementById('sim-module-group');
+            const simPins = document.getElementById('sim-pins');
+            const statusBadge = document.getElementById('sim-status-badge');
+            const statusDot = document.getElementById('sim-status-dot');
+            const statusText = document.getElementById('sim-status-text');
+            const attachStateBadge = document.getElementById('sim-attach-state');
+            const btnToggleModule = document.getElementById('btn-toggle-module');
+            const btnToggleModuleText = document.getElementById('btn-toggle-module-text');
+            const btnModeVisual = document.getElementById('btn-mode-visual');
+            const btnModeAudio = document.getElementById('btn-mode-audio');
+            const btnTestAlarm = document.getElementById('btn-test-alarm');
+            const ledRing = document.getElementById('sim-led-ring');
+            const ledGlow = document.getElementById('sim-led-glow');
+            const moduleLabel = document.getElementById('sim-module-label');
+            const feedbackBanner = document.getElementById('sim-feedback-banner');
+
+            // Safe Soft Beep Generator using Web Audio API
+            function playGentleBeep() {
+                try {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContextClass) return;
+
+                    if (!audioCtx) {
+                        audioCtx = new AudioContextClass();
+                    }
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+
+                    const oscillator = audioCtx.createOscillator();
+                    const gainNode = audioCtx.createGain();
+
+                    oscillator.type = 'sine';
+                    oscillator.frequency.setValueAtTime(880, audioCtx.currentTime); // Soft A5 tone
+                    
+                    gainNode.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.03);
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioCtx.destination);
+
+                    oscillator.start();
+                    oscillator.stop(audioCtx.currentTime + 0.26);
+                } catch (err) {
+                    // Fail silently if browser restricts audio playback
+                    console.warn('Web Audio API dilewati:', err);
+                }
+            }
+
+            // Stop active alarm animation
+            function stopAlarm() {
+                isAlarmRunning = false;
+                if (alarmIntervalId) {
+                    clearInterval(alarmIntervalId);
+                    alarmIntervalId = null;
+                }
+                if (alarmTimeoutId) {
+                    clearTimeout(alarmTimeoutId);
+                    alarmTimeoutId = null;
+                }
+                if (ledRing && ledGlow) {
+                    ledRing.setAttribute('opacity', isModuleAttached ? '0.45' : '0.15');
+                    ledGlow.setAttribute('opacity', '0');
+                }
+            }
+
+            // Toggle Attach / Detach Module
+            if (btnToggleModule) {
+                btnToggleModule.addEventListener('click', function () {
+                    stopAlarm();
+                    isModuleAttached = !isModuleAttached;
+
+                    if (isModuleAttached) {
+                        // Attached State
+                        moduleGroup.style.transform = 'translateY(0px)';
+                        simPins.classList.add('opacity-30');
+                        simPins.classList.remove('opacity-100');
+
+                        statusBadge.className = 'mb-4 px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-2 transition-all';
+                        statusDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                        statusText.textContent = 'Modul Terpasang • Siap Mengingatkan';
+
+                        attachStateBadge.textContent = 'TERPASANG';
+                        attachStateBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300';
+                        btnToggleModuleText.textContent = 'Lepas Modul (Mode Cuci Botol)';
+                        ledRing.setAttribute('opacity', '0.45');
+                        feedbackBanner.textContent = 'Modul terpasang magnetis. Sensor hidrasi aktif.';
+                    } else {
+                        // Detached State
+                        moduleGroup.style.transform = 'translateY(34px)';
+                        simPins.classList.remove('opacity-30');
+                        simPins.classList.add('opacity-100');
+
+                        statusBadge.className = 'mb-4 px-4 py-1.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-2 transition-all';
+                        statusDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                        statusText.textContent = 'Modul Dilepas • Botol Aman Dicuci';
+
+                        attachStateBadge.textContent = 'DILEPAS';
+                        attachStateBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300';
+                        btnToggleModuleText.textContent = 'Pasang Kembali Modul';
+                        ledRing.setAttribute('opacity', '0.15');
+                        feedbackBanner.textContent = 'Modul dilepas! Botol kini 100% aman dicuci dengan air & sabun.';
+                    }
+                });
+            }
+
+            // Switch to Visual Mode
+            if (btnModeVisual) {
+                btnModeVisual.addEventListener('click', function () {
+                    stopAlarm();
+                    currentAlarmMode = 'visual';
+                    btnModeVisual.className = 'py-3 px-3 rounded-xl font-semibold text-xs sm:text-sm bg-sky-600 text-white border-2 border-cyan-400 shadow-md shadow-sky-500/20 transition-all flex flex-col items-center gap-1';
+                    btnModeAudio.className = 'py-3 px-3 rounded-xl font-semibold text-xs sm:text-sm bg-slate-800 text-slate-300 border-2 border-slate-700 hover:border-slate-500 transition-all flex flex-col items-center gap-1';
+                    moduleLabel.textContent = 'MODE: VISUAL';
+                    feedbackBanner.textContent = 'Mode Visual dipilih: Hanya cahaya LED lembut tanpa suara.';
+                });
+            }
+
+            // Switch to Audio + LED Mode
+            if (btnModeAudio) {
+                btnModeAudio.addEventListener('click', function () {
+                    stopAlarm();
+                    currentAlarmMode = 'audio';
+                    btnModeAudio.className = 'py-3 px-3 rounded-xl font-semibold text-xs sm:text-sm bg-sky-600 text-white border-2 border-cyan-400 shadow-md shadow-sky-500/20 transition-all flex flex-col items-center gap-1';
+                    btnModeVisual.className = 'py-3 px-3 rounded-xl font-semibold text-xs sm:text-sm bg-slate-800 text-slate-300 border-2 border-slate-700 hover:border-slate-500 transition-all flex flex-col items-center gap-1';
+                    moduleLabel.textContent = 'MODE: AUDIO+LED';
+                    feedbackBanner.textContent = 'Mode Audio dipilih: Cahaya LED berkedip disertai nada beep lembut.';
+                });
+            }
+
+            // Trigger Test Alarm
+            if (btnTestAlarm) {
+                btnTestAlarm.addEventListener('click', function () {
+                    if (!isModuleAttached) {
+                        feedbackBanner.textContent = 'Pasang modul terlebih dahulu untuk menguji pengingat!';
+                        return;
+                    }
+
+                    stopAlarm();
+                    isAlarmRunning = true;
+                    let blinkOn = true;
+
+                    feedbackBanner.textContent = currentAlarmMode === 'visual'
+                        ? 'Waktunya minum! Cincin LED berkedip tenang (Tanpa Suara)...'
+                        : 'Waktunya minum! Cincin LED berkedip + Nada Audio aktif...';
+
+                    // Immediate first pulse
+                    ledRing.setAttribute('opacity', '1');
+                    ledGlow.setAttribute('opacity', '0.75');
+                    if (currentAlarmMode === 'audio') {
+                        playGentleBeep();
+                    }
+
+                    alarmIntervalId = setInterval(function () {
+                        blinkOn = !blinkOn;
+                        if (blinkOn) {
+                            ledRing.setAttribute('opacity', '1');
+                            ledGlow.setAttribute('opacity', '0.75');
+                            if (currentAlarmMode === 'audio') {
+                                playGentleBeep();
+                            }
+                        } else {
+                            ledRing.setAttribute('opacity', '0.25');
+                            ledGlow.setAttribute('opacity', '0');
+                        }
+                    }, 550);
+
+                    // Auto stop after 3.5 seconds
+                    alarmTimeoutId = setTimeout(function () {
+                        stopAlarm();
+                        feedbackBanner.textContent = 'Simulasi pengingat selesai. Siap digunakan kembali.';
+                    }, 3500);
+                });
+            }
+
+            /* ----------------------------------------------------------------
+               3. INTERACTIVE FAQ ACCORDION
+            ---------------------------------------------------------------- */
+            const faqButtons = document.querySelectorAll('.faq-btn');
+            faqButtons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const content = btn.nextElementSibling;
+                    const chevron = btn.querySelector('.faq-chevron');
+                    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+
+                    if (isExpanded) {
+                        btn.setAttribute('aria-expanded', 'false');
+                        content.classList.add('hidden');
+                        chevron.classList.remove('rotate-180', 'text-sky-600');
+                        chevron.classList.add('text-slate-400');
+                    } else {
+                        btn.setAttribute('aria-expanded', 'true');
+                        content.classList.remove('hidden');
+                        chevron.classList.add('rotate-180', 'text-sky-600');
+                        chevron.classList.remove('text-slate-400');
+                    }
+                });
+            });
+
+            /* ----------------------------------------------------------------
+               4. PRE-ORDER FORM VALIDATION & CONFIRMATION MODAL
+            ---------------------------------------------------------------- */
+            const preorderForm = document.getElementById('preorder-form');
+            const orderModal = document.getElementById('order-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const modalSummaryText = document.getElementById('modal-summary-text');
+
+            if (preorderForm) {
+                preorderForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    const nameInput = document.getElementById('customer-name');
+                    const waInput = document.getElementById('customer-whatsapp');
+                    const qtyInput = document.getElementById('customer-qty');
+                    const variantInput = document.getElementById('customer-variant');
+                    const addressInput = document.getElementById('customer-address');
+
+                    const errName = document.getElementById('error-name');
+                    const errWa = document.getElementById('error-whatsapp');
+                    const errAddress = document.getElementById('error-address');
+
+                    let isValid = true;
+
+                    // Validate Name
+                    if (!nameInput.value.trim()) {
+                        errName.classList.remove('hidden');
+                        isValid = false;
+                    } else {
+                        errName.classList.add('hidden');
+                    }
+
+                    // Validate WhatsApp (digits only check >= 9 chars)
+                    const cleanDigits = waInput.value.replace(/\D/g, '');
+                    if (cleanDigits.length < 9) {
+                        errWa.classList.remove('hidden');
+                        isValid = false;
+                    } else {
+                        errWa.classList.add('hidden');
+                    }
+
+                    // Validate Address
+                    if (!addressInput.value.trim()) {
+                        errAddress.classList.remove('hidden');
+                        isValid = false;
+                    } else {
+                        errAddress.classList.add('hidden');
+                    }
+
+                    if (!isValid) return;
+
+                    // Populate confirmation modal
+                    const customerName = nameInput.value.trim();
+                    const qty = qtyInput.value;
+                    const variant = variantInput.value;
+
+                    modalSummaryText.textContent = 'Terima kasih, ' + customerName + '! Pemesanan ' + qty + ' unit HydroRemind (' + variant + ') telah tercatat. Tim kami akan menghubungi nomor WhatsApp Anda segera.';
+
+                    orderModal.classList.remove('hidden');
+                    orderModal.classList.add('flex');
+                    preorderForm.reset();
+                });
+            }
+
+            if (closeModalBtn && orderModal) {
+                closeModalBtn.addEventListener('click', function () {
+                    orderModal.classList.add('hidden');
+                    orderModal.classList.remove('flex');
+                });
+
+                orderModal.addEventListener('click', function (e) {
+                    if (e.target === orderModal) {
+                        orderModal.classList.add('hidden');
+                        orderModal.classList.remove('flex');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
