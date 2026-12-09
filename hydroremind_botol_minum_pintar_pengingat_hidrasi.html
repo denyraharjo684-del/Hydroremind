@@ -955,63 +955,224 @@
                4. PRE-ORDER FORM VALIDATION & CONFIRMATION MODAL
             ---------------------------------------------------------------- */
             const preorderForm = document.getElementById('preorder-form');
+            const qtyInput = document.getElementById('customer-qty');
+            const summaryQtyText = document.getElementById('summary-qty-text');
+            const summaryTotalPrice = document.getElementById('summary-total-price');
+            const preorderFeedbackBanner = document.getElementById('preorder-feedback-banner');
+            const submitBtn = document.getElementById('btn-submit-preorder');
+            const submitBtnText = document.getElementById('btn-submit-text');
+
             const orderModal = document.getElementById('order-modal');
             const closeModalBtn = document.getElementById('close-modal-btn');
             const modalSummaryText = document.getElementById('modal-summary-text');
+            const modalReceiptBox = document.getElementById('modal-receipt-box');
+            const modalWaFallbackLink = document.getElementById('modal-whatsapp-fallback-link');
+
+            let isSubmittingOrder = false;
+
+            function formatRupiah(amount) {
+                try {
+                    return 'Rp ' + Number(amount || 0).toLocaleString('id-ID');
+                } catch (err) {
+                    return 'Rp ' + amount;
+                }
+            }
+
+            function updateOrderSummary() {
+                try {
+                    if (!qtyInput || !summaryQtyText || !summaryTotalPrice) return;
+                    let qtyVal = parseInt(qtyInput.value, 10);
+                    if (isNaN(qtyVal) || qtyVal < 1) qtyVal = 1;
+                    if (qtyVal > 10) qtyVal = 10;
+
+                    const total = qtyVal * PREORDER_CONFIG.unitPrice;
+                    summaryQtyText.textContent = qtyVal + ' Unit';
+                    summaryTotalPrice.textContent = formatRupiah(total);
+                } catch (err) {
+                    console.warn('Gagal memperbarui ringkasan harga:', err);
+                }
+            }
+
+            function showInlineFeedback(message, type) {
+                if (!preorderFeedbackBanner) return;
+                preorderFeedbackBanner.textContent = message;
+                preorderFeedbackBanner.classList.remove('hidden', 'bg-rose-50', 'text-rose-700', 'border-rose-200', 'bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+                if (type === 'error') {
+                    preorderFeedbackBanner.classList.add('bg-rose-50', 'text-rose-700', 'border-rose-200');
+                } else {
+                    preorderFeedbackBanner.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+                }
+            }
+
+            function saveLocalOrderBackup(orderData) {
+                try {
+                    const existingRaw = window.localStorage.getItem(PREORDER_CONFIG.storageKey);
+                    const existingList = existingRaw ? JSON.parse(existingRaw) : [];
+                    if (Array.isArray(existingList)) {
+                        existingList.push(orderData);
+                        window.localStorage.setItem(PREORDER_CONFIG.storageKey, JSON.stringify(existingList));
+                    }
+                } catch (err) {
+                    // Abaikan secara aman jika browser memblokir localStorage
+                }
+            }
+
+            if (qtyInput) {
+                qtyInput.addEventListener('input', updateOrderSummary);
+                qtyInput.addEventListener('change', updateOrderSummary);
+                updateOrderSummary();
+            }
 
             if (preorderForm) {
-                preorderForm.addEventListener('submit', function (e) {
+                preorderForm.addEventListener('submit', async function (e) {
                     e.preventDefault();
+                    if (isSubmittingOrder) return;
 
-                    const nameInput = document.getElementById('customer-name');
-                    const waInput = document.getElementById('customer-whatsapp');
-                    const qtyInput = document.getElementById('customer-qty');
-                    const variantInput = document.getElementById('customer-variant');
-                    const addressInput = document.getElementById('customer-address');
+                    try {
+                        const nameInput = document.getElementById('customer-name');
+                        const waInput = document.getElementById('customer-whatsapp');
+                        const variantInput = document.getElementById('customer-variant');
+                        const modeInput = document.getElementById('customer-default-mode');
+                        const notesInput = document.getElementById('customer-notes');
 
-                    const errName = document.getElementById('error-name');
-                    const errWa = document.getElementById('error-whatsapp');
-                    const errAddress = document.getElementById('error-address');
+                        const errName = document.getElementById('error-name');
+                        const errWa = document.getElementById('error-whatsapp');
+                        const errQty = document.getElementById('error-qty');
 
-                    let isValid = true;
+                        let isValid = true;
 
-                    // Validate Name
-                    if (!nameInput.value.trim()) {
-                        errName.classList.remove('hidden');
-                        isValid = false;
-                    } else {
-                        errName.classList.add('hidden');
+                        // Validasi Nama Lengkap
+                        const customerName = nameInput ? nameInput.value.trim() : '';
+                        if (!customerName) {
+                            if (errName) errName.classList.remove('hidden');
+                            isValid = false;
+                        } else if (errName) {
+                            errName.classList.add('hidden');
+                        }
+
+                        // Validasi Nomor WhatsApp (minimal 9 digit angka)
+                        const rawWa = waInput ? waInput.value.trim() : '';
+                        const cleanDigits = rawWa.replace(/\D/g, '');
+                        if (cleanDigits.length < 9) {
+                            if (errWa) errWa.classList.remove('hidden');
+                            isValid = false;
+                        } else if (errWa) {
+                            errWa.classList.add('hidden');
+                        }
+
+                        // Validasi Jumlah Unit (1 - 10)
+                        const qtyVal = qtyInput ? parseInt(qtyInput.value, 10) : 1;
+                        if (isNaN(qtyVal) || qtyVal < 1 || qtyVal > 10) {
+                            if (errQty) errQty.classList.remove('hidden');
+                            isValid = false;
+                        } else if (errQty) {
+                            errQty.classList.add('hidden');
+                        }
+
+                        if (!isValid) {
+                            showInlineFeedback('Periksa kembali kolom bertanda merah sebelum mengirim pesanan.', 'error');
+                            return;
+                        }
+
+                        // Kunci tombol untuk mencegah double-submit
+                        isSubmittingOrder = true;
+                        if (submitBtn) submitBtn.disabled = true;
+                        if (submitBtnText) submitBtnText.textContent = 'Memproses Pesanan...';
+
+                        const variant = variantInput ? variantInput.value : 'Glacier Blue';
+                        const defaultMode = modeInput ? modeInput.value : 'Dual-Mode Visual + Audio';
+                        const notes = notesInput && notesInput.value.trim() ? notesInput.value.trim() : '-';
+                        const totalAmount = qtyVal * PREORDER_CONFIG.unitPrice;
+                        const formattedTotal = formatRupiah(totalAmount);
+                        const orderId = 'HR-' + Date.now().toString().slice(-6);
+
+                        const orderPayload = {
+                            orderId: orderId,
+                            timestamp: new Date().toISOString(),
+                            name: customerName,
+                            whatsapp: cleanDigits,
+                            variant: variant,
+                            defaultMode: defaultMode,
+                            quantity: qtyVal,
+                            totalPrice: formattedTotal,
+                            notes: notes
+                        };
+
+                        // Simpan backup lokal di browser
+                        saveLocalOrderBackup(orderPayload);
+
+                        // Susun link WhatsApp terformat untuk pemantauan langsung
+                        const waMessage =
+                            'Halo Tim HydroRemind, saya ingin Pre-Order:\n' +
+                            '• Kode Order: ' + orderId + '\n' +
+                            '• Nama: ' + customerName + '\n' +
+                            '• No. WA: ' + cleanDigits + '\n' +
+                            '• Varian Warna: ' + variant + '\n' +
+                            '• Mode Default Modul: ' + defaultMode + '\n' +
+                            '• Jumlah: ' + qtyVal + ' Unit\n' +
+                            '• Estimasi Total: ' + formattedTotal + '\n' +
+                            '• Catatan: ' + notes;
+
+                        const encodedMessage = encodeURIComponent(waMessage);
+                        const waTargetUrl = 'https://wa.me/' + PREORDER_CONFIG.whatsappNumber + '?text=' + encodedMessage;
+
+                        // Opsi B: Jika user sudah mengisi formEndpoint (Formspree / Google Apps Script), kirim via fetch POST
+                        if (PREORDER_CONFIG.formEndpoint && PREORDER_CONFIG.formEndpoint.trim() !== '') {
+                            try {
+                                await fetch(PREORDER_CONFIG.formEndpoint.trim(), {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                        'Accept': 'application/json'
+                                    },
+                                    body: JSON.stringify(orderPayload)
+                                });
+                            } catch (fetchErr) {
+                                console.warn('Pengiriman endpoint eksternal gagal, beralih ke konfirmasi WhatsApp:', fetchErr);
+                            }
+                        } else {
+                            // Opsi A (Default): Buka tab WhatsApp jika diizinkan browser
+                            try {
+                                window.open(waTargetUrl, '_blank', 'noopener,noreferrer');
+                            } catch (openErr) {
+                                console.warn('Popup diblokir browser, tautan cadangan ditampilkan di modal:', openErr);
+                            }
+                        }
+
+                        // Tampilkan ringkasan konfirmasi & struk pesanan
+                        if (modalSummaryText) {
+                            modalSummaryText.textContent = 'Terima kasih, ' + customerName + '! Pesanan Anda (' + orderId + ') berhasil dicatat.';
+                        }
+                        if (modalReceiptBox) {
+                            modalReceiptBox.innerHTML =
+                                '<p><strong>Varian:</strong> ' + variant + '</p>' +
+                                '<p><strong>Mode Default:</strong> ' + defaultMode + '</p>' +
+                                '<p><strong>Jumlah & Total:</strong> ' + qtyVal + ' Unit (' + formattedTotal + ')</p>' +
+                                '<p><strong>Catatan:</strong> ' + notes + '</p>';
+                        }
+                        if (modalWaFallbackLink) {
+                            modalWaFallbackLink.href = waTargetUrl;
+                            modalWaFallbackLink.classList.remove('hidden');
+                        }
+
+                        showInlineFeedback('Pesanan ' + orderId + ' berhasil dibuat! Silakan lanjutkan konfirmasi via WhatsApp.', 'success');
+
+                        if (orderModal) {
+                            orderModal.classList.remove('hidden');
+                            orderModal.classList.add('flex');
+                        }
+
+                        preorderForm.reset();
+                        if (qtyInput) qtyInput.value = '1';
+                        updateOrderSummary();
+                    } catch (err) {
+                        console.warn('Terjadi kendala saat memproses form:', err);
+                        showInlineFeedback('Terjadi kendala teknis ringan. Silakan coba kirim ulang pesanan Anda.', 'error');
+                    } finally {
+                        isSubmittingOrder = false;
+                        if (submitBtn) submitBtn.disabled = false;
+                        if (submitBtnText) submitBtnText.textContent = 'Kirim Pesanan Pre-Order';
                     }
-
-                    // Validate WhatsApp (digits only check >= 9 chars)
-                    const cleanDigits = waInput.value.replace(/\D/g, '');
-                    if (cleanDigits.length < 9) {
-                        errWa.classList.remove('hidden');
-                        isValid = false;
-                    } else {
-                        errWa.classList.add('hidden');
-                    }
-
-                    // Validate Address
-                    if (!addressInput.value.trim()) {
-                        errAddress.classList.remove('hidden');
-                        isValid = false;
-                    } else {
-                        errAddress.classList.add('hidden');
-                    }
-
-                    if (!isValid) return;
-
-                    // Populate confirmation modal
-                    const customerName = nameInput.value.trim();
-                    const qty = qtyInput.value;
-                    const variant = variantInput.value;
-
-                    modalSummaryText.textContent = 'Terima kasih, ' + customerName + '! Pemesanan ' + qty + ' unit HydroRemind (' + variant + ') telah tercatat. Tim kami akan menghubungi nomor WhatsApp Anda segera.';
-
-                    orderModal.classList.remove('hidden');
-                    orderModal.classList.add('flex');
-                    preorderForm.reset();
                 });
             }
 
@@ -1027,6 +1188,11 @@
                         orderModal.classList.remove('flex');
                     }
                 });
+            }
+        });
+    </script>
+</body>
+</html>
             }
         });
     </script>
